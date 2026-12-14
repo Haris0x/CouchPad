@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Remote</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="not_connected">Not connected</string>
+    <string name="could_not_save_change">Couldn\'t save that change. Try again.</string>
+
+    <!-- Remote: top bar and status -->
+    <string name="choose_tv">Choose a TV</string>
+    <string name="switch_tv">Switch TV</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_reconnecting">Reconnecting…</string>
+    <string name="status_no_wifi">Not on Wi-Fi</string>
+    <string name="status_needs_pairing">Needs pairing</string>
+    <string name="power">Power</string>
+    <string name="more_options">More options</string>
+    <string name="menu_shortcuts">Edit shortcuts</string>
+    <string name="menu_settings">Settings</string>
+
+    <!-- Remote: banners and empty state -->
+    <string name="needs_pairing_message">This TV no longer recognises your phone.</string>
+    <string name="pair_again">Pair again</string>
+    <string name="no_wifi_message">Connect your phone to the same Wi-Fi as your TV.</string>
+    <string name="empty_title">No TV yet</string>
+    <string name="empty_body">Find your TV on this Wi-Fi network and pair it once. After that, the remote connects by itself.</string>
+    <string name="find_my_tv">Find my TV</string>
+
+    <!-- Remote: controls -->
+    <string name="dpad_up">Up</string>
+    <string name="dpad_down">Down</string>
+    <string name="dpad_left">Left</string>
+    <string name="dpad_right">Right</string>
+    <string name="dpad_ok">OK</string>
+    <string name="touchpad">Touchpad</string>
+    <string name="touchpad_hint">Swipe to move · Tap to select</string>
+    <string name="home">Home</string>
+    <string name="keyboard">Keyboard</string>
+    <string name="volume_up">Volume up</string>
+    <string name="volume_down">Volume down</string>
+    <string name="mute">Mute</string>
+    <string name="channel_up">Channel up</string>
+    <string name="channel_down">Channel down</string>
+    <string name="channel_short">CH</string>
+    <string name="rewind">Rewind</string>
+    <string name="play_pause">Play or pause</string>
+    <string name="fast_forward">Fast forward</string>
+    <string name="edit_shortcuts">Edit</string>
+
+    <!-- Keyboard sheet -->
+    <string name="keyboard_label">Type on your TV</string>
+    <string name="keyboard_hint_select_field">Select a text box on the TV first</string>
+    <string name="keyboard_hint_live">Text appears on the TV as you type</string>
+    <string name="keyboard_delete">Delete</string>
+    <string name="keyboard_send">Send</string>
+
+    <!-- TV switcher sheet -->
+    <string name="your_tvs">Your TVs</string>
+    <string name="current_tv">Current TV</string>
+    <string name="rename_tv">Rename</string>
+    <string name="rename_tv_title">Rename TV</string>
+    <string name="tv_name">TV name</string>
+    <string name="forget_tv">Forget</string>
+    <string name="forget_tv_title">Forget %1$s?</string>
+    <string name="forget_tv_body">You\'ll need to pair again to use this TV.</string>
+    <string name="pair_another_tv">Pair another TV</string>
+
+    <!-- Pairing -->
+    <string name="pairing_title">Pair a TV</string>
+    <string name="pairing_searching">Looking for TVs on your Wi-Fi…</string>
+    <string name="pairing_found">Choose your TV</string>
+    <string name="pairing_tips_title">Can\'t find your TV?</string>
+    <string name="pairing_tip_same_wifi">Make sure your TV is on and your phone is on the same Wi-Fi network.</string>
+    <string name="pairing_tip_isolation">Guest networks, and routers with “AP isolation” or “client isolation” turned on, stop devices from seeing each other.</string>
+    <string name="pairing_tip_ip">You can type the TV\'s IP address instead. On the TV, find it in Settings → Network &amp; Internet → your network.</string>
+    <string name="pairing_enter_ip">Enter IP address</string>
+    <string name="pairing_ip_label">TV IP address</string>
+    <string name="pairing_ip_example">For example 192.168.1.20</string>
+    <string name="pairing_ip_invalid">Enter an IP address like 192.168.1.20</string>
+    <string name="pairing_connect">Connect</string>
+    <string name="pairing_connecting">Connecting to %1$s…</string>
+    <string name="pairing_code_title">Enter the code shown on your TV</string>
+    <string name="pairing_code_subtitle">Pairing with %1$s</string>
+    <string name="pairing_code_label">6-character code</string>
+    <string name="pairing_pair">Pair</string>
+    <string name="pairing_wrong_code">That code didn\'t work. Check the code on your TV and try again.</string>
+    <string name="pairing_new_code">The connection to the TV was reset. Your TV is now showing a new code.</string>
+    <string name="pairing_could_not_reach">Couldn\'t connect to that TV. Check it\'s on and on the same Wi-Fi.</string>
+    <string name="pairing_refused">The TV refused to pair. Try again.</string>
+    <string name="pairing_wrong_code_new_code">That code didn\'t work. Your TV is now showing a new code. Enter the new one.</string>
+    <string name="pairing_could_not_save">The TV paired, but it couldn\'t be saved on this phone. Try pairing again.</string>
+    <string name="list_bullet" translatable="false">•</string>
+
+    <!-- Shortcuts -->
+    <string name="shortcuts_title">Shortcuts</string>
+    <string name="shortcuts_current">On your remote</string>
+    <string name="shortcuts_empty">No shortcuts yet. Add some below.</string>
+    <string name="shortcuts_catalogue">Add from catalogue</string>
+    <string name="shortcuts_add_custom">Add custom shortcut</string>
+    <string name="shortcut_move_up">Move %1$s up</string>
+    <string name="shortcut_move_down">Move %1$s down</string>
+    <string name="shortcut_remove">Remove %1$s</string>
+    <string name="shortcut_add">Add %1$s</string>
+    <string name="custom_title">Custom shortcut</string>
+    <string name="custom_label">Name</string>
+    <string name="custom_label_error">Enter a name</string>
+    <string name="custom_link">Package name or link</string>
+    <string name="custom_link_help">For example com.example.tvapp or https://example.com</string>
+    <string name="custom_link_error">Enter a package name like com.example.tvapp, or a full link</string>
+    <string name="custom_add">Add</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_control_mode">Control mode</string>
+    <string name="settings_mode_dpad">D-pad</string>
+    <string name="settings_mode_touchpad">Touchpad</string>
+    <string name="settings_haptics">Vibrate on press</string>
+    <string name="settings_keep_screen_on">Keep screen on</string>
+    <string name="settings_keep_screen_on_summary">While the app is open</string>
+    <string name="settings_cec_title">TV volume not changing?</string>
+    <string name="settings_cec_body">Your Chromecast controls the TV\'s power and volume through HDMI-CEC, a TV setting that lets HDMI devices control the TV. If power or volume doesn\'t work, turn on HDMI-CEC in your TV\'s settings (it may be called Anynet+, Bravia Sync, SimpLink or similar).</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Quick-settings tile and home-screen widget -->
+    <string name="tile_label">TV Remote</string>
+    <string name="tv_not_reachable">TV not reachable</string>
+    <string name="widget_label">TV Remote</string>
+    <string name="widget_description">Power, volume, play/pause and Home for your TV</string>
+    <string name="widget_set_up">Set up TV remote</string>
+    <string name="widget_open_app">Open remote for %1$s</string>
+    <!-- Compact widget's open-app button: app name, then the paired TV's name. -->
+    <string name="widget_open_app_compact">Open %1$s — %2$s</string>
+</resources>

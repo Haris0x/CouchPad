@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon foreground. Remote-control glyph on the 108 dp adaptive-icon canvas, kept inside the 66 dp safe zone:
+     rounded body, D-pad ring around an OK button, two buttons and a volume rocker cut out (even-odd). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M48,23 H60 A10,10 0 0 1 70,33 V75 A10,10 0 0 1 60,85 H48 A10,10 0 0 1 38,75 V33 A10,10 0 0 1 48,23 Z M43,41 a11,11 0 1 0 22,0 a11,11 0 1 0 -22,0 Z M45,41 a9,9 0 1 0 18,0 a9,9 0 1 0 -18,0 Z M48,41 a6,6 0 1 0 12,0 a6,6 0 1 0 -12,0 Z M50,41 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0 Z M43.5,60 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 Z M57.5,60 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 Z M52,67 H56 A3,3 0 0 1 59,70 V76 A3,3 0 0 1 56,79 H52 A3,3 0 0 1 49,76 V70 A3,3 0 0 1 52,67 Z" />
+</vector>

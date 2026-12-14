@@ -1,0 +1,82 @@
+// Polo pairing protocol messages (Android TV Remote v2).
+// Field numbers match tronikos/androidtvremote2 src/androidtvremote2/polo.proto.
+syntax = "proto3";
+
+package polo.wire.protobuf;
+
+option java_package = "com.projectp.tvremote.proto.polo";
+option java_multiple_files = true;
+option java_outer_classname = "PoloProto";
+
+message OuterMessage {
+  enum Status {
+    UNKNOWN = 0;
+    STATUS_OK = 200;
+    STATUS_ERROR = 400;
+    STATUS_BAD_CONFIGURATION = 401;
+    STATUS_BAD_SECRET = 402;
+  }
+
+  uint32 protocol_version = 1;
+  Status status = 2;
+
+  PairingRequest pairing_request = 10;
+  PairingRequestAck pairing_request_ack = 11;
+
+  Options options = 20;
+  Configuration configuration = 30;
+  ConfigurationAck configuration_ack = 31;
+
+  Secret secret = 40;
+  SecretAck secret_ack = 41;
+}
+
+message PairingRequest {
+  string service_name = 1;
+  string client_name = 2;
+}
+
+message PairingRequestAck {
+  string server_name = 1;
+}
+
+message Options {
+  message Encoding {
+    enum EncodingType {
+      UNKNOWN = 0;
+      ALPHANUMERIC = 1;
+      NUMERIC = 2;
+      HEXADECIMAL = 3;
+      QRCODE = 4;
+    }
+
+    EncodingType type = 1;
+    uint32 symbol_length = 2;
+  }
+
+  enum RoleType {
+    UNKNOWN = 0;
+    INPUT = 1;
+    OUTPUT = 2;
+  }
+
+  repeated Encoding input_encodings = 1;
+  repeated Encoding output_encodings = 2;
+  RoleType preferred_role = 3;
+}
+
+message Configuration {
+  Options.Encoding encoding = 1;
+  Options.RoleType client_role = 2;
+}
+
+message ConfigurationAck {
+}
+
+message Secret {
+  bytes secret = 1;
+}
+
+message SecretAck {
+  bytes secret = 1;
+}

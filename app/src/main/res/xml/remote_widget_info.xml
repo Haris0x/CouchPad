@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- targetCell* and previewLayout (API 31+) are ignored by older launchers, which use minWidth/minHeight
+     instead. Minimums are mirrored by WidgetLayout.MIN_WIDTH_DP / MIN_HEIGHT_DP (kept in sync manually):
+     at 250 dp the compact row's six targets (open app + five keys) are each (250 - 2 x 4) / 6 ≈ 40 dp
+     wide, and the row is one 48 dp line with no vertical padding. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:targetApi="31"
+    android:description="@string/widget_description"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:minWidth="250dp"
+    android:minHeight="48dp"
+    android:minResizeWidth="250dp"
+    android:minResizeHeight="48dp"
+    android:previewLayout="@layout/widget_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />
