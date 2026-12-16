@@ -1,11 +1,66 @@
-# TV Remote
+<div align="center">
 
-An Android phone app that works as a remote control for a Chromecast with Google TV
-(or another Google TV / Android TV device) over your home Wi-Fi. It talks to the TV the
-same way the remote in the Google Home and Google TV apps does.
+# 🛋️ Couchpad
 
-It was built to replace a broken Chromecast remote. It is a personal app, installed
-directly from an APK file, not from the Play Store.
+**A pocket remote for Google TV & Chromecast, over your home Wi-Fi.**
+
+Pair once, then it just connects. No cable, no ADB, no Google account, no cloud.
+
+![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
+![Material 3](https://img.shields.io/badge/Material-3-6750A4)
+![Local only](https://img.shields.io/badge/Network-local%20only-blue)
+
+<img src="screenshots/hero.png" alt="Couchpad screenshots: D-pad remote, touchpad, TV switcher and settings" width="100%">
+
+[**Download the APK**](TV-Remote.apk) · [Install guide](#installing-the-app) · [Troubleshooting](#troubleshooting)
+
+</div>
+
+---
+
+Couchpad talks to your TV the same way the remote in the Google Home and Google TV apps
+does. It was built to replace a broken Chromecast remote, and is installed straight from
+an APK rather than the Play Store. (The app itself still shows up on your phone as
+**TV Remote**.)
+
+## Highlights
+
+| | |
+|---|---|
+| 🔎 **Auto-discovery** | Finds your TV on Wi-Fi, or type its IP address |
+| 🔐 **Pair once** | Enter the 6-character code from the TV, and it reconnects by itself afterwards |
+| 🎮 **D-pad or touchpad** | Tap arrows, or swipe to move; hold keys to repeat or long-press |
+| 🔊 **Phone volume keys** | Your phone's volume buttons control the TV while the remote is open |
+| ⌨️ **Keyboard** | Type on your phone, text appears on the TV |
+| 🚀 **App shortcuts** | One-tap Netflix, YouTube, Prime Video, Disney+ and more, fully customisable |
+| 📺 **Multiple TVs** | Pair several and switch between them |
+| 🧩 **Widget & quick tile** | Power, volume and play/pause from the home screen or quick settings |
+| 🌗 **Light & dark** | Material 3 design that follows your system theme |
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/01-remote-dpad-dark.png" width="200"><br><sub>D-pad (dark)</sub></td>
+    <td align="center"><img src="screenshots/02-remote-dpad-light.png" width="200"><br><sub>D-pad (light)</sub></td>
+    <td align="center"><img src="screenshots/03-remote-touchpad-dark.png" width="200"><br><sub>Touchpad</sub></td>
+    <td align="center"><img src="screenshots/13-keyboard-sheet-light.png" width="200"><br><sub>Type on the TV</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/08-pairing-discovery-dark.png" width="200"><br><sub>Find your TV</sub></td>
+    <td align="center"><img src="screenshots/10-pairing-code-dark.png" width="200"><br><sub>Enter pairing code</sub></td>
+    <td align="center"><img src="screenshots/12-tv-switcher-sheet-dark.png" width="200"><br><sub>Switch TVs</sub></td>
+    <td align="center"><img src="screenshots/14-shortcut-editor-dark.png" width="200"><br><sub>Edit shortcuts</sub></td>
+  </tr>
+</table>
+
+<details>
+<summary>More screens (settings, errors, empty states)</summary>
+
+<img src="screenshots/00-overview.png" alt="All screens overview" width="100%">
+
+</details>
 
 ## What you need
 
