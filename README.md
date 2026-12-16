@@ -1,17 +1,17 @@
 <div align="center">
 
-# 🛋️ Couchpad
+# 🛋️ CouchPad
 
-**A pocket remote for Google TV & Chromecast, over your home Wi-Fi.**
+**Free, no-fuss alternative for your Google TV remote.**
 
-Pair once, then it just connects. No cable, no ADB, no Google account, no cloud.
+A pocket remote for Google TV & Chromecast over your home Wi-Fi. Pair once, then it just connects. No cable, no ADB, no Google account, no cloud.
 
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
 ![Material 3](https://img.shields.io/badge/Material-3-6750A4)
 ![Local only](https://img.shields.io/badge/Network-local%20only-blue)
 
-<img src="screenshots/hero.png" alt="Couchpad screenshots: D-pad remote, touchpad, TV switcher and settings" width="100%">
+<img src="screenshots/hero.png" alt="CouchPad screenshots: D-pad remote, touchpad, TV switcher and settings" width="100%">
 
 [**Download the APK**](TV-Remote.apk) · [Install guide](#installing-the-app) · [Troubleshooting](#troubleshooting)
 
@@ -19,7 +19,7 @@ Pair once, then it just connects. No cable, no ADB, no Google account, no cloud.
 
 ---
 
-Couchpad talks to your TV the same way the remote in the Google Home and Google TV apps
+CouchPad talks to your TV the same way the remote in the Google Home and Google TV apps
 does. It was built to replace a broken Chromecast remote, and is installed straight from
 an APK rather than the Play Store. (The app itself still shows up on your phone as
 **TV Remote**.)
