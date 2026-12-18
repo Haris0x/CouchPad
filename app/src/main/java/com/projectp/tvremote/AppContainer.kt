@@ -11,6 +11,8 @@ import com.projectp.tvremote.data.TvStore
 import com.projectp.tvremote.data.dataStore
 import com.projectp.tvremote.discovery.NsdTvDiscovery
 import com.projectp.tvremote.discovery.TvDiscovery
+import com.projectp.tvremote.monetization.Monetization
+import com.projectp.tvremote.monetization.createMonetization
 import com.projectp.tvremote.protocol.TlsConnector
 import com.projectp.tvremote.protocol.pairing.PairingSession
 import com.projectp.tvremote.protocol.remote.RemoteSession
@@ -43,6 +45,7 @@ class AppContainer(context: Context) {
     val shortcutStore = ShortcutStore(appContext.dataStore)
     val settingsStore = SettingsStore(appContext.dataStore)
     val discovery: TvDiscovery = NsdTvDiscovery(appContext)
+    val monetization: Monetization = createMonetization(appContext, appScope)
 
     /** RemoteSession calls its connector on Dispatchers.IO, so resolving the identity here is off the main thread. */
     private val connector = TlsConnector { host, port, timeoutMs ->

@@ -34,6 +34,9 @@ import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.projectp.tvremote.R
+import com.projectp.tvremote.TvRemoteApp
+import com.projectp.tvremote.monetization.AdBanner
+import com.projectp.tvremote.ui.premium.UpgradeDialog
 import com.projectp.tvremote.data.AppCatalog
 import com.projectp.tvremote.data.ControlMode
 import com.projectp.tvremote.data.PairedTv
@@ -93,6 +96,11 @@ fun RemoteRoute(
     val latestOnOpenShortcuts by rememberUpdatedState(onOpenShortcuts)
     val latestOnOpenSettings by rememberUpdatedState(onOpenSettings)
     val latestOnPairAgain by rememberUpdatedState(onPairAgain)
+    val monetization = remember(view) { (view.context.applicationContext as TvRemoteApp).container.monetization }
+    val premium by monetization.premium.collectAsStateWithLifecycle()
+    val adsAllowed by monetization.adsAllowed.collectAsStateWithLifecycle()
+    val latestPremium by rememberUpdatedState(premium)
+    var showUpgrade by rememberSaveable { mutableStateOf(false) }
 
     val actions = remember(viewModel, view, snackbarHostState, scope) {
         object : RemoteActions {
@@ -132,12 +140,22 @@ fun RemoteRoute(
             override fun forgetTv(tv: PairedTv) = viewModel.forgetTv(tv.id)
             override fun pairNewTv() = latestOnPairNewTv()
             override fun pairAgain(tv: PairedTv) = latestOnPairAgain(tv)
-            override fun openShortcuts() = latestOnOpenShortcuts()
+            override fun openShortcuts() {
+                // Editing the shortcut strip is a premium feature; free users get the upgrade offer instead.
+                if (latestPremium) latestOnOpenShortcuts() else showUpgrade = true
+            }
             override fun openSettings() = latestOnOpenSettings()
         }
     }
 
-    RemoteScreen(state = state, actions = actions, snackbarHostState = snackbarHostState)
+    RemoteScreen(
+        state = state,
+        actions = actions,
+        snackbarHostState = snackbarHostState,
+        showAds = !premium && adsAllowed,
+        editLocked = !premium,
+    )
+    if (showUpgrade) UpgradeDialog(monetization, onDismiss = { showUpgrade = false })
 }
 
 /** Stateless remote screen. */
@@ -147,6 +165,8 @@ fun RemoteScreen(
     actions: RemoteActions,
     snackbarHostState: SnackbarHostState,
     modifier: Modifier = Modifier,
+    showAds: Boolean = false,
+    editLocked: Boolean = false,
 ) {
     var showSwitcher by rememberSaveable { mutableStateOf(false) }
     var showKeyboard by rememberSaveable { mutableStateOf(false) }
@@ -170,7 +190,9 @@ fun RemoteScreen(
             tvs.isEmpty() -> EmptyState(onFindTv = actions::pairNewTv, modifier = Modifier.padding(padding))
             else -> Column(Modifier.padding(padding).fillMaxSize()) {
                 StatusBanner(state.connection, onPairAgain = actions::pairAgain)
-                RemoteBody(state = state, actions = actions, onOpenKeyboard = { showKeyboard = true })
+                // Pinned banner in the gap under the top bar, well away from the D-pad and volume keys.
+                if (showAds) AdBanner()
+                RemoteBody(state = state, actions = actions, onOpenKeyboard = { showKeyboard = true }, editLocked = editLocked)
             }
         }
     }
@@ -209,7 +231,7 @@ fun RemoteScreen(
 
 /** Remote controls; portrait stacks everything with the pad in the middle, landscape puts the pad beside the rest. */
 @Composable
-private fun RemoteBody(state: RemoteUiState, actions: RemoteActions, onOpenKeyboard: () -> Unit) {
+private fun RemoteBody(state: RemoteUiState, actions: RemoteActions, onOpenKeyboard: () -> Unit, editLocked: Boolean) {
     val mode = state.settings.controlMode
     BoxWithConstraints(Modifier.fillMaxSize()) {
         if (maxWidth > maxHeight) {
@@ -225,7 +247,7 @@ private fun RemoteBody(state: RemoteUiState, actions: RemoteActions, onOpenKeybo
                         .verticalScroll(rememberScrollState())
                         .padding(vertical = 16.dp),
                 ) {
-                    ShortcutRow(state.shortcuts, actions::launch, actions::openShortcuts)
+                    ShortcutRow(state.shortcuts, actions::launch, actions::openShortcuts, editLocked = editLocked)
                     NavigationRow(actions::key, onOpenKeyboard)
                     VolumeMediaChannelRow(actions::key, Modifier.padding(horizontal = 16.dp))
                 }
@@ -242,7 +264,7 @@ private fun RemoteBody(state: RemoteUiState, actions: RemoteActions, onOpenKeybo
                     .heightIn(min = maxHeight)
                     .padding(bottom = 24.dp, top = 8.dp),
             ) {
-                ShortcutRow(state.shortcuts, actions::launch, actions::openShortcuts, Modifier.fillMaxWidth())
+                ShortcutRow(state.shortcuts, actions::launch, actions::openShortcuts, Modifier.fillMaxWidth(), editLocked = editLocked)
                 NavigationPad(
                     mode, actions::key, actions::touchpadStep, padSize,
                     Modifier.padding(horizontal = 24.dp),

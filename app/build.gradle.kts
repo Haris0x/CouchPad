@@ -7,6 +7,14 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
+val testAdMobAppId = "ca-app-pub-3940256099942544~3347511713"
+val testAdMobBannerId = "ca-app-pub-3940256099942544/9214589741"
+// Real IDs are used for release builds only: debug builds always get Google's test ads, so developing
+// and testing never generates invalid traffic on the real ad unit.
+val isReleaseBuild = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+val admobAppId = if (isReleaseBuild) providers.gradleProperty("admobAppId").getOrElse(testAdMobAppId) else testAdMobAppId
+val admobBannerId = if (isReleaseBuild) providers.gradleProperty("admobBannerId").getOrElse(testAdMobBannerId) else testAdMobBannerId
+
 android {
     namespace = "com.projectp.tvremote"
     compileSdk = 35
@@ -17,6 +25,25 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+    }
+
+    // Two distributions of the same app:
+    //  - play:   Google Play build. Shows an AdMob banner; a yearly subscription removes ads and unlocks
+    //            editing of the shortcut strip.
+    //  - github: ad-free build for GitHub releases. No ad or billing code, everything unlocked.
+    flavorDimensions += "dist"
+    productFlavors {
+        create("play") {
+            dimension = "dist"
+            // Test IDs by default. Real IDs are passed with -PadmobAppId=... -PadmobBannerId=... (or put in
+            // ~/.gradle/gradle.properties); play release builds refuse to run with the test IDs.
+            manifestPlaceholders["admobAppId"] = admobAppId
+            buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
+            buildConfigField("String", "PREMIUM_PRODUCT_ID", "\"couchpad_premium_yearly\"")
+        }
+        create("github") {
+            dimension = "dist"
+        }
     }
 
     buildTypes {
@@ -37,6 +64,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     testOptions {
@@ -92,6 +120,11 @@ dependencies {
     implementation(libs.bouncycastle.bcpkix)
     implementation(libs.androidx.glance.appwidget)
 
+    // Play build only: ads, consent (GDPR) and billing.
+    "playImplementation"(libs.play.services.ads)
+    "playImplementation"(libs.play.ump)
+    "playImplementation"(libs.play.billing)
+
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
 
@@ -116,4 +149,13 @@ tasks.withType<Test>().configureEach {
 
 roborazzi {
     outputDir.set(rootProject.layout.projectDirectory.dir("screenshots"))
+}
+
+// A Play release must not ship with Google's sample ad IDs.
+tasks.matching { it.name == "bundlePlayRelease" || it.name == "assemblePlayRelease" }.configureEach {
+    doFirst {
+        check(admobAppId != testAdMobAppId && admobBannerId != testAdMobBannerId) {
+            "Set real AdMob IDs with -PadmobAppId=... -PadmobBannerId=... before building a Play release."
+        }
+    }
 }

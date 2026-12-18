@@ -52,6 +52,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         container.controller.setForeground(true)
+        container.monetization.onActivityStart(this)
     }
 
     override fun onStop() {

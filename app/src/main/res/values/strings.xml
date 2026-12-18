@@ -50,6 +50,14 @@
     <string name="play_pause">Play or pause</string>
     <string name="fast_forward">Fast forward</string>
     <string name="edit_shortcuts">Edit</string>
+    <string name="edit_shortcuts_locked">Edit, premium feature</string>
+    <string name="premium_title">CouchPad Premium</string>
+    <string name="premium_body">Edit your shortcut strip (add, remove and reorder apps) and remove ads for one year.</string>
+    <string name="premium_terms">%1$s per year. Renews automatically every year until you cancel in Google Play.</string>
+    <string name="premium_price_unavailable">The price could not be loaded. Check your connection and try again later.</string>
+    <string name="premium_subscribe">Subscribe</string>
+    <string name="premium_not_now">Not now</string>
+    <string name="settings_ad_privacy">Ad privacy choices</string>
 
     <!-- Keyboard sheet -->
     <string name="keyboard_label">Type on your TV</string>

@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Icon
@@ -26,6 +27,7 @@ fun ShortcutRow(
     onLaunch: (Shortcut) -> Unit,
     onEdit: () -> Unit,
     modifier: Modifier = Modifier,
+    editLocked: Boolean = false,
     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp),
 ) {
     LazyRow(
@@ -41,7 +43,11 @@ fun ShortcutRow(
                 onClick = onEdit,
                 label = { Text(stringResource(R.string.edit_shortcuts)) },
                 leadingIcon = {
-                    Icon(Icons.Filled.Edit, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize))
+                    Icon(
+                        if (editLocked) Icons.Filled.Lock else Icons.Filled.Edit,
+                        contentDescription = if (editLocked) stringResource(R.string.edit_shortcuts_locked) else null,
+                        modifier = Modifier.size(AssistChipDefaults.IconSize),
+                    )
                 },
             )
         }

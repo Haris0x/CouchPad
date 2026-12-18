@@ -35,6 +35,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.projectp.tvremote.R
 import com.projectp.tvremote.data.ControlMode
 import com.projectp.tvremote.data.Settings
+import com.projectp.tvremote.monetization.MonetizationSettings
 import com.projectp.tvremote.ui.theme.TvRemoteTheme
 
 @Composable
@@ -110,6 +111,7 @@ fun SettingsScreen(
                     onKeepScreenOn,
                 )
             }
+            MonetizationSettings()
             Card(
                 Modifier
                     .fillMaxWidth()

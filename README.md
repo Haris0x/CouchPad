@@ -230,26 +230,31 @@ replacement remote).
 The build needs JDK 17 or newer, with `JAVA_HOME` pointing to it. The
 Android SDK location is set in `local.properties` (`sdk.dir=...`) in the project folder.
 
+There are two build flavors of the same app:
+
+| Flavor | For | Ads | Shortcut editing |
+|---|---|---|---|
+| `github` | GitHub releases (the `CouchPad.apk` in this repo) | None, no ad code at all | Free |
+| `play` | Google Play | AdMob banner | Locked, unlocked (and ads removed) by a yearly subscription |
+
 From the project folder, in PowerShell:
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk17'
-.\gradlew.bat assembleDebug
+.\gradlew.bat assembleGithubDebug
 ```
 
-The APK is written to `app\build\outputs\apk\debug\app-debug.apk`.
+The APK is written to `app\build\outputs\apk\github\debug\app-github-debug.apk`.
 
 Run the unit and integration tests (plain JVM tests, no phone needed):
 
 ```powershell
-.\gradlew.bat testDebugUnitTest
+.\gradlew.bat testGithubDebugUnitTest
 ```
 
-Full check (clean build, tests, lint and APK):
-
-```powershell
-.\gradlew.bat clean testDebugUnitTest lintDebug assembleDebug --console=plain
-```
+Debug builds of the `play` flavor always use Google's test ads. A Play release needs your real AdMob
+IDs, passed as `-PadmobAppId=... -PadmobBannerId=...` or set in `~/.gradle/gradle.properties`; the
+build refuses to produce a Play release with the test IDs.
 
 ## Project layout
 
