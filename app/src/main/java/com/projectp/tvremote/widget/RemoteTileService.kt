@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * "TV Remote" quick-settings tile: a tap sends play/pause to the last-used TV via [QuickKeyReceiver];
+ * "CouchPad" quick-settings tile: a tap sends play/pause to the last-used TV via [QuickKeyReceiver];
  * a long-press opens the app (MainActivity handles ACTION_QS_TILE_PREFERENCES). The tile is ACTIVE
  * when a TV is paired and UNAVAILABLE otherwise.
  */

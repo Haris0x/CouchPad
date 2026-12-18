@@ -13,7 +13,7 @@ A pocket remote for Google TV & Chromecast over your home Wi-Fi. Pair once, then
 
 <img src="screenshots/hero.png" alt="CouchPad screenshots: D-pad remote, touchpad, TV switcher and settings" width="100%">
 
-[**Download the APK**](TV-Remote.apk) · [Install guide](#installing-the-app) · [Troubleshooting](#troubleshooting)
+[**Download the APK**](CouchPad.apk) · [Install guide](#installing-the-app) · [Troubleshooting](#troubleshooting)
 
 </div>
 
@@ -21,8 +21,7 @@ A pocket remote for Google TV & Chromecast over your home Wi-Fi. Pair once, then
 
 CouchPad talks to your TV the same way the remote in the Google Home and Google TV apps
 does. It was built to replace a broken Chromecast remote, and is installed straight from
-an APK rather than the Play Store. (The app itself still shows up on your phone as
-**TV Remote**.)
+an APK rather than the Play Store.
 
 ## Highlights
 
@@ -116,7 +115,7 @@ uninstall the old app first (and pair again).
 ## First run: pairing
 
 1. Make sure the TV is **on**, showing the Google TV home screen, and connected to Wi-Fi.
-2. Open **TV Remote** on the phone and tap **Find my TV**.
+2. Open **CouchPad** on the phone and tap **Find my TV**.
 3. The app lists the TVs it finds. Tap yours.
    - If nothing appears after a few seconds, the app shows tips and an **Enter IP
      address** option (see [Troubleshooting](#troubleshooting)).
@@ -164,12 +163,12 @@ row (or ⋮ → Edit shortcuts) to add, remove or reorder them.
 use **Rename** or **Forget**, or **Pair another TV**.
 
 **Home-screen widget.** Long-press an empty spot on your home screen, choose
-**Widgets**, find **TV Remote** and drag it onto the screen. It controls the last TV you
+**Widgets**, find **CouchPad** and drag it onto the screen. It controls the last TV you
 used. Tapping the TV name on the widget opens the app; on a widget too small to show the
 name, tap the remote icon before the buttons instead.
 
 **Quick-settings tile.** Swipe down twice from the top of the screen to open quick
-settings, tap the pencil (edit) icon, and drag the **TV Remote** tile into your tiles.
+settings, tap the pencil (edit) icon, and drag the **CouchPad** tile into your tiles.
 Tapping the tile sends play/pause to the last TV you used; long-pressing it opens the app.
 
 The widget and tile connect to the TV for each press and disconnect a few seconds later,
@@ -204,7 +203,7 @@ the TV is awake and on Wi-Fi. **Pair again** is only shown when the TV has repea
 - The widget and tile use the TV's last known address and do not search the network. If
   the TV's IP address changed, open the app once so it finds the TV again.
 - Some phones restrict apps in the background to save battery. In the phone's
-  **Settings → Apps → TV Remote → Battery**, choose **Unrestricted** (wording varies by
+  **Settings → Apps → CouchPad → Battery**, choose **Unrestricted** (wording varies by
   phone).
 - Check the phone is on the TV's Wi-Fi.
 

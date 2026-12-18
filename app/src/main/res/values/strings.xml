@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TV Remote</string>
+    <string name="app_name">CouchPad</string>
 
     <!-- Common -->
     <string name="back">Back</string>
@@ -126,9 +126,9 @@
     <string name="settings_version">Version %1$s</string>
 
     <!-- Quick-settings tile and home-screen widget -->
-    <string name="tile_label">TV Remote</string>
+    <string name="tile_label">CouchPad</string>
     <string name="tv_not_reachable">TV not reachable</string>
-    <string name="widget_label">TV Remote</string>
+    <string name="widget_label">CouchPad</string>
     <string name="widget_description">Power, volume, play/pause and Home for your TV</string>
     <string name="widget_set_up">Set up TV remote</string>
     <string name="widget_open_app">Open remote for %1$s</string>
