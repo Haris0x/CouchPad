@@ -20,7 +20,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.projectp.tvremote"
+        applicationId = "com.a101apps.couchpadremote"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
