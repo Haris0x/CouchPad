@@ -17,13 +17,13 @@ val admobBannerId = if (isReleaseBuild) providers.gradleProperty("admobBannerId"
 
 android {
     namespace = "com.projectp.tvremote"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.a101apps.couchpadremote"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 1
+        targetSdk = 36
+        versionCode = 2
         versionName = "1.0"
     }
 

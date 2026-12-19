@@ -96,9 +96,9 @@ internal class PlayMonetization(
             .setProductId(BuildConfig.PREMIUM_PRODUCT_ID)
             .setProductType(BillingClient.ProductType.SUBS)
             .build()
-        billing.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(listOf(product)).build()) { result, details ->
+        billing.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(listOf(product)).build()) { result, queryResult ->
             if (result.responseCode != BillingClient.BillingResponseCode.OK) return@queryProductDetailsAsync
-            productDetails = details.firstOrNull()
+            productDetails = queryResult.productDetailsList.firstOrNull()
             _price.value = productDetails?.subscriptionOfferDetails?.firstOrNull()
                 ?.pricingPhases?.pricingPhaseList?.lastOrNull()?.formattedPrice
         }
