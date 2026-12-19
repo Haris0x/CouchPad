@@ -46,8 +46,24 @@ android {
         }
     }
 
+    // Upload key for release builds. Location and passwords come from ~/.gradle/gradle.properties
+    // (uploadStoreFile, uploadStorePassword, uploadKeyAlias, uploadKeyPassword), never from the repo.
+    // Without them a release build is simply left unsigned.
+    val uploadStoreFile = providers.gradleProperty("uploadStoreFile").orNull
+    signingConfigs {
+        if (uploadStoreFile != null) {
+            create("upload") {
+                storeFile = file(uploadStoreFile)
+                storePassword = providers.gradleProperty("uploadStorePassword").get()
+                keyAlias = providers.gradleProperty("uploadKeyAlias").get()
+                keyPassword = providers.gradleProperty("uploadKeyPassword").get()
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (uploadStoreFile != null) signingConfig = signingConfigs.getByName("upload")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
