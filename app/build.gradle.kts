@@ -23,7 +23,7 @@ android {
         applicationId = "com.a101apps.couchpadremote"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
+        versionCode = 3
         versionName = "1.0"
     }
 
@@ -140,6 +140,8 @@ dependencies {
     "playImplementation"(libs.play.services.ads)
     "playImplementation"(libs.play.ump)
     "playImplementation"(libs.play.billing)
+    // The ads SDK drags in a very old androidx.fragment (1.1.0), which Play flags as an outdated SDK.
+    "playImplementation"(libs.androidx.fragment)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
